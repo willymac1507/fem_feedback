@@ -6,6 +6,8 @@ import {useForm, usePage} from "@inertiajs/vue3";
 import ReplyDisplay from "@/components/ui/ReplyDisplay.vue";
 import {getImage} from "@/composables/useUserImage";
 import {useCommentsStore} from "@/stores/comments";
+import {inputClass, showErrors} from "@/composables/useTextarea";
+import {toast} from "vue-sonner";
 
 interface Props {
     comment: Comment,
@@ -30,10 +32,12 @@ const replies = computed(() => {
 })
 
 function submitReply() {
-    replyOpen.value = false
+
     form.post('/reply/store', {
         onSuccess: () => {
             emit('repliedToComment')
+            toast('Reply added')
+            replyOpen.value = false
         },
     })
 }
@@ -62,10 +66,12 @@ function submitReply() {
                 }}</span> {{ comment.content }}
         </div>
         <div v-if="replyOpen">
-            <form class="flex justify-between items-start pt-6"
+            <!--            TODO this form could be made a component-->
+            <form class="flex justify-between items-start gap-2 pt-6 mb-4"
                   @submit.prevent="form.post('/reply/store')">
                 <TextField id="reply" v-model="form.content"
-                           class="w-5/8 h-20"
+                           :addClass="inputClass(form)"
+                           :errors="showErrors(form)"
                            inputName="reply"
                 ></TextField>
                 <button

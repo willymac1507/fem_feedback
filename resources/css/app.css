@@ -224,6 +224,6 @@
     }
 
     .cardContainer {
-        @apply flex min-h-0 flex-1 flex-col gap-4 overflow-auto justify-start px-4
+        @apply flex min-h-0 flex-1 flex-col gap-6 overflow-auto justify-start px-6
     }
 }

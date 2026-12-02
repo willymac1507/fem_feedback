@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use App\Models\Reply;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request as HttpRequest;
 
 class CommentController extends Controller
 {
@@ -19,7 +19,7 @@ class CommentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function storeReply(HttpRequest $request)
     {
         $attributes = request()->validate([
             'content' => 'required',
@@ -38,6 +38,18 @@ class CommentController extends Controller
     public function create()
     {
         //
+    }
+
+    public function storeComment(HttpRequest $request)
+    {
+        $attributes = $request->validate([
+            'content' => 'required',
+            'request_id' => ['required', 'exists:requests,id'],
+            'user_id' => ['required', 'exists:users,id'],
+        ]);
+
+        Comment::create($attributes);
+        return back();
     }
 
     /**

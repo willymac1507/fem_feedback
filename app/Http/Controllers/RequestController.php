@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Request;
 use Illuminate\Http\Request as HttpRequest;
+use Inertia\Inertia;
 
 class RequestController extends Controller
 {
@@ -26,7 +27,7 @@ class RequestController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(HttpRequest $request, Request $req)
     {
         //
     }
@@ -34,15 +35,20 @@ class RequestController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Request $request)
+    public function show(HttpRequest $httpRequest, Request $request)
     {
-        //
+        $selectedRequest = Request::where(['id' => $request->id])
+            ->withCount('comments')
+            ->with(['comments', 'comments.user', 'comments.replies', 'comments.replies.user'])
+            ->first();
+        return Inertia::render('feedback/FeedbackDetail', ['selectedRequest'
+        => $selectedRequest]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Request $request)
+    public function edit(HttpRequest $request)
     {
         //
     }
@@ -63,7 +69,7 @@ class RequestController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Request $request)
+    public function destroy(HttpRequest $request)
     {
         //
     }

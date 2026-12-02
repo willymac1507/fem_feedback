@@ -7,6 +7,7 @@ import type {BreadcrumbItem} from '@/types';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
+    showHeader: boolean
 };
 
 withDefaults(defineProps<Props>(), {
@@ -16,7 +17,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppShell variant="header">
-        <AppHeader :breadcrumbs="breadcrumbs"/>
+        <AppHeader v-if="showHeader" :breadcrumbs="breadcrumbs"/>
         <AppContent variant="header">
             <slot/>
         </AppContent>

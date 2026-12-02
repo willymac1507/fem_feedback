@@ -11,7 +11,7 @@ import SortOptions from "./SortOptions.vue";
         </div>
         <SortOptions/>
         <button
-            class="gap-1 bg-primary h-full w-33.5 rounded-lg text-white flex flex-row justify-center items-center">
+            class="gap-1 bg-primary hover:bg-primary-hover h-full w-33.5 rounded-lg text-white flex flex-row justify-center items-center">
             <PlusIcon class=""/>
             <span class="font-bold">Add Feedback</span>
         </button>

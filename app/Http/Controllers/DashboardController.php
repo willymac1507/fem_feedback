@@ -6,22 +6,24 @@ use App\Models\Request;
 use App\Services\RequestService;
 use Illuminate\Http\Request as HttpRequest;
 use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 
 class DashboardController extends Controller
 {
     public function __construct(
         private readonly RequestService $service
-    ) {}
+    )
+    {
+    }
 
     /**
      * Display a listing of the resource.
      */
-    public function index(HttpRequest $request)
+    public function index(HttpRequest $request): InertiaResponse
     {
         $sortField = $request->query('sortField') ? $request->query('sortField') : 'upvote';
         $sortDirection = $request->query('sortDirection') ? $request->query('sortDirection') : 'desc';
         $data = $this->service->getSorted($sortField, $sortDirection);
-
         return Inertia::render('Dashboard', ['data' => $data]);
     }
 

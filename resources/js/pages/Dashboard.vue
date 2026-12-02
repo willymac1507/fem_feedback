@@ -2,15 +2,15 @@
 import {Head} from '@inertiajs/vue3';
 import {dashboard} from '@/routes';
 import DashboardHeader from "@/components/DashboardHeader.vue";
-import DashboardContent from "@/components/DashboardContent.vue";
+
 import type {Request} from '@/types/data'
+import DashboardContent from "@/components/DashboardContent.vue";
+import DashboardEmpty from "@/components/DashboardEmpty.vue";
 
 
-type Props = {
+interface Props {
     data: Request[]
 }
-
-defineProps<Props>()
 
 defineOptions({
     layout: {
@@ -22,10 +22,15 @@ defineOptions({
         ],
     },
 });
+
+const props = defineProps<Props>()
+
+
 </script>
 
 <template>
     <Head title="Dashboard"/>
     <DashboardHeader/>
-    <DashboardContent :data="data"/>
+    <DashboardEmpty v-if="data.length === 0"></DashboardEmpty>
+    <DashboardContent v-else :data="data"/>
 </template>

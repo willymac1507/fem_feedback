@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {Ref} from "vue";
+import {Ref, useAttrs} from "vue";
 
 interface Props {
     inputName: string,
@@ -8,27 +8,37 @@ interface Props {
     rows?: number,
     addClass?: string
     placeholder?: string
+    maxlength?: number
+    errors?: boolean
 }
 
 const model: Ref = defineModel()
 const props = defineProps<Props>()
+const attrs = useAttrs()
 
 
 </script>
 
 <template>
-    <textarea
-        :id="id"
-        v-model="model"
-        :class="addClass"
-        :cols="cols"
-        :name="inputName"
-        :placeholder="placeholder"
-        :rows="rows"
-        class="bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-2"
-    ></textarea>
+    <div class="flex flex-col w-full gap-2 items-start">
+        <textarea
+            :id="id"
+            v-model="model"
+            :class="addClass"
+            :cols="cols"
+            :maxlength="maxlength"
+            :name="inputName"
+            :placeholder="placeholder"
+            :rows="rows"
+            class="bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-2"
+            v-bind="attrs"
+        ></textarea>
+        <div v-if="errors"
+             class="text-xs text-destructive mt-2 font-normal">Can't be
+            empty
+        </div>
+    </div>
 </template>
 
 <style scoped>
-
 </style>

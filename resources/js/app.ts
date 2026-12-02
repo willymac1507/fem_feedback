@@ -5,6 +5,7 @@ import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import {initializeFlashToast} from '@/lib/flashToast';
 import {createPinia} from "pinia";
+import FeedbackLayout from "@/layouts/feedback/FeedbackLayout.vue";
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const pinia = createPinia();
@@ -12,6 +13,7 @@ const pinia = createPinia();
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
+        console.log(name)
         switch (true) {
             case name === 'Welcome':
                 return null;
@@ -19,6 +21,8 @@ void createInertiaApp({
                 return AuthLayout;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
+            case name.startsWith('feedback/'):
+                return FeedbackLayout;
             default:
                 return AppLayout;
         }

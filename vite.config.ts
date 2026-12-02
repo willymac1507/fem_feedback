@@ -5,8 +5,18 @@ import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import {bunny} from 'laravel-vite-plugin/fonts';
 import {defineConfig, lazyPlugins} from 'vite-plus';
+import vueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
+    devtools: {
+        apply: 'serve',
+        builtinDevTools: false,
+        embeddedVisibility: 'passive',
+        dockPreferences: {
+            defaultMode: 'edge',
+            defaultPosition: 'bottom',
+        },
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
@@ -27,6 +37,7 @@ export default defineConfig({
                 },
             },
         }),
+        vueDevTools(),
         wayfinder({
             formVariants: true,
         }),

@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import type {Comment} from "@/types/data.ts"
-import {ref} from "vue";
+import {ref, useAttrs} from "vue";
 import TextField from "@/components/forms/TextField.vue";
 import {useForm, usePage} from "@inertiajs/vue3";
+import {inputClass, showErrors} from "@/composables/useTextarea";
+import {toast} from "vue-sonner";
 
 interface Props {
     reply: Comment,
@@ -11,6 +13,7 @@ interface Props {
     replyTo: string,
 }
 
+const attrs = useAttrs()
 const emit = defineEmits(['repliedToComment'])
 const props = defineProps<Props>();
 const page = usePage()
@@ -24,10 +27,12 @@ const form = useForm({
 const replyOpen = ref<boolean>(false);
 
 function submitReply() {
-    replyOpen.value = false
+
     form.post('/reply/store', {
         onSuccess: () => {
             emit('repliedToComment')
+            toast("Reply added")
+            replyOpen.value = false
         },
     })
 }
@@ -54,11 +59,14 @@ function submitReply() {
                 }}</span> {{ reply.content }}
         </div>
         <div v-if="replyOpen">
-            <form class="flex justify-between items-start pt-6"
-                  @submit.prevent="form.post('/reply/store')">
+            <!--            TODO this form could be made a component-->
+            <form class="flex justify-between items-start pt-6 gap-2"
+                  @submit.prevent="submitReply()">
                 <TextField id="reply" v-model="form.content"
-                           class="w-5/8 h-20"
+                           :addClass="inputClass(form)"
+                           :errors="showErrors(form)"
                            inputName="reply"
+                           v-bind="attrs"
                 ></TextField>
                 <button
                     :disabled="form.processing"

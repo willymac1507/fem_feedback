@@ -2,7 +2,7 @@
 
 import ArrowUpIcon from "@/components/icons/ArrowUpIcon.vue";
 import CommentsIcon from "@/components/icons/CommentsIcon.vue";
-import {router} from "@inertiajs/vue3"
+import {Link, router} from "@inertiajs/vue3"
 import {Request} from "@/types/data";
 
 type Props = {
@@ -44,13 +44,14 @@ function upvoteAdd() {
                 {{ request.upvote }}
             </span>
         </button>
-        <button class="flex flex-row items-center gap-2"
-                @click="$emit('requestSelected', request)">
+        <Link :href="`/request/${request.id}/show`"
+              class="flex flex-row items-center gap-2"
+        >
             <CommentsIcon/>
             <span class="text-tertiary">
                 {{ request.comments_count }}
             </span>
-        </button>
+        </Link>
     </div>
 </template>
 
