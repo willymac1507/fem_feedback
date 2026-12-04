@@ -3,13 +3,14 @@ import {wayfinder} from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
-import {bunny} from 'laravel-vite-plugin/fonts';
+import {google} from 'laravel-vite-plugin/fonts';
 import {defineConfig, lazyPlugins} from 'vite-plus';
-import vueDevTools from 'vite-plugin-vue-devtools'
+import VueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
     devtools: {
         apply: 'serve',
+        launchEditor: 'phpstorm',
         builtinDevTools: false,
         embeddedVisibility: 'passive',
         dockPreferences: {
@@ -22,7 +23,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                google('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
             ],
@@ -37,7 +38,9 @@ export default defineConfig({
                 },
             },
         }),
-        vueDevTools(),
+        VueDevTools({
+            appendTo: 'resources/js/app.ts'
+        }),
         wayfinder({
             formVariants: true,
         }),

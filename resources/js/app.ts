@@ -13,7 +13,6 @@ const pinia = createPinia();
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
-        console.log(name)
         switch (true) {
             case name === 'Welcome':
                 return null;

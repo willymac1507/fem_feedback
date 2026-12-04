@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {ref, watch} from "vue";
+import {computed, ref, watch} from "vue";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -8,12 +8,16 @@ import {
     DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import ArrowDownIcon from "@/components/icons/ArrowDownIcon.vue";
-import {router} from "@inertiajs/vue3";
-import {dashboard} from "@/routes";
+import {router, usePage} from "@inertiajs/vue3";
 
 const sortOptionSelected = ref(
     'mostUpvotes'
 )
+
+const page = usePage()
+const currentUrl = computed(() => {
+    return page.url
+})
 
 let triggerLabel = ref('Most Upvotes')
 let dropdownOpen = ref(false)
@@ -45,7 +49,7 @@ function updateSortOptions() {
             triggerLabel.value = 'Least Comments';
             break;
     }
-    router.get(dashboard(), {
+    router.get(currentUrl.value, {
         'sortField': sortField.value,
         'sortDirection': sortDirection.value,
     }, {

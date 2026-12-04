@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import {Head} from '@inertiajs/vue3';
-import AppearanceTabs from '@/components/App/AppearanceTabs.vue';
+import AppearanceTabs from '@/components/app/AppearanceTabs.vue';
 import Heading from '@/components/Heading.vue';
 import {edit} from '@/routes/appearance';
 

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 
-import RequestExpanded from "@/components/RequestExpanded.vue";
+import ViewRequest from "@/components/request/ViewRequest.vue";
 import {Request} from "@/types/data"
 
 interface Props {
@@ -12,7 +12,7 @@ defineProps<Props>()
 </script>
 
 <template>
-    <RequestExpanded :selected-request="selectedRequest"/>
+    <ViewRequest :selected-request="selectedRequest"/>
 </template>
 
 <style scoped>

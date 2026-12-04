@@ -23,7 +23,9 @@ class DashboardController extends Controller
     {
         $sortField = $request->query('sortField') ? $request->query('sortField') : 'upvote';
         $sortDirection = $request->query('sortDirection') ? $request->query('sortDirection') : 'desc';
-        $data = $this->service->getSorted($sortField, $sortDirection);
+        $filter = $request->query('filter') ? $request->query('filter') : '';
+        $data = $this->service->getFiltered($sortField, $sortDirection,
+            $filter);
         return Inertia::render('Dashboard', ['data' => $data]);
     }
 
@@ -46,9 +48,12 @@ class DashboardController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $category)
+    public function show(HttpRequest $request, string $category)
     {
-        $data = Request::with('comments.replies')->where('category', $category)->get();
+        $sortField = $request->query('sortField') ? $request->query('sortField') : 'upvote';
+        $sortDirection = $request->query('sortDirection') ? $request->query('sortDirection') : 'desc';
+        $data = $this->service->getFiltered($sortField,
+            $sortDirection, $category);
 
         return Inertia::render('Dashboard', ['data' => $data]);
     }

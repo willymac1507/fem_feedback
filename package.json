@@ -36,6 +36,7 @@
         "@vitejs/devtools": "^0.8.3",
         "@vitejs/plugin-vue": "^6.0.0",
         "concurrently": "^10.0.3",
+        "fontaine": "^1.1.0",
         "typescript": "^5.2.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
         "vite-plugin-vue-devtools": "^8.2.1",

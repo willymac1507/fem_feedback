@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import ContentCard from "@/components/ContentCard.vue"
-import RequestDetail from "@/components/RequestDetail.vue"
+import ContentCard from "@/components/ui/content-card/ContentCard.vue"
+import RequestDetail from "@/components/request/RequestDetail.vue"
 import {Request} from "@/types/data";
 import {router} from "@inertiajs/vue3"
 

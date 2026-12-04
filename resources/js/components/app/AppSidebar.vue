@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import {Link} from '@inertiajs/vue3';
 import {BookOpen, FolderGit2, LayoutGrid} from '@lucide/vue';
-import AppLogo from '@/components/App/AppLogo.vue';
+import AppLogo from '@/components/app/AppLogo.vue';
 import NavFooter from '@/components/nav/NavFooter.vue';
 import NavMain from '@/components/nav/NavMain.vue';
 import NavUser from '@/components/nav/NavUser.vue';
@@ -19,7 +19,7 @@ import type {NavItem} from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'dashboard',
         href: dashboard(),
         icon: LayoutGrid,
     },

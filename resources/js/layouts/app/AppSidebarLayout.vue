@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-import AppContent from '@/components/App/AppContent.vue';
-import AppShell from '@/components/App/AppShell.vue';
-import AppSidebar from '@/components/App/AppSidebar.vue';
-import AppSidebarHeader from '@/components/App/AppSidebarHeader.vue';
+import AppContent from '@/components/app/AppContent.vue';
+import AppShell from '@/components/app/AppShell.vue';
+import AppSidebar from '@/components/app/AppSidebar.vue';
+import AppSidebarHeader from '@/components/app/AppSidebarHeader.vue';
 import {Toaster} from '@/components/ui/sonner';
 import type {BreadcrumbItem} from '@/types';
 

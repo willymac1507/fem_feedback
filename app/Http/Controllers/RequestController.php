@@ -3,11 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Request;
+use App\Services\RequestService;
 use Illuminate\Http\Request as HttpRequest;
 use Inertia\Inertia;
 
 class RequestController extends Controller
 {
+    public function __construct(
+        private readonly RequestService $requestService
+    )
+    {
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -35,26 +42,25 @@ class RequestController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(HttpRequest $httpRequest, Request $request)
+    public function show(Request $request)
     {
-        $selectedRequest = Request::where(['id' => $request->id])
-            ->withCount('comments')
-            ->with(['comments', 'comments.user', 'comments.replies', 'comments.replies.user'])
-            ->first();
+        $selectedRequest = $this->requestService->getSelected($request->id);
         return Inertia::render('feedback/FeedbackDetail', ['selectedRequest'
-        => $selectedRequest]);
+        => $selectedRequest,]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(HttpRequest $request)
+    public function edit(Request $request)
     {
-        //
+        $selectedRequest = $this->requestService->getSelected($request->id);
+        return Inertia::render('feedback/FeedbackEdit', ['selectedRequest'
+        => $selectedRequest]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Upvote the specified request.
      */
     public function upvote(HttpRequest $httpRequest, Request $request)
     {
@@ -62,8 +68,23 @@ class RequestController extends Controller
             'upvote' => 'required|numeric',
         ]);
         $request->update($attributes);
-
+        Inertia::flash('message', 'Request upvoted!');
         return back();
+    }
+
+    public function update(HttpRequest $httpRequest, Request $request)
+    {
+
+        $attributes = $httpRequest->validate([
+            'title' => 'required',
+            'description' => 'required|max:250',
+            'category' => 'required',
+            'status' => 'required',
+        ]);
+
+        $request->update($attributes);
+        Inertia::flash('message', 'Your request has been updated.');
+        return redirect()->route('request.show', $request->id);
     }
 
     /**

@@ -10,6 +10,7 @@ interface Props {
     placeholder?: string
     maxlength?: number
     errors?: boolean
+    value?: string
 }
 
 const model: Ref = defineModel()
@@ -32,7 +33,7 @@ const attrs = useAttrs()
             :rows="rows"
             class="bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-2"
             v-bind="attrs"
-        ></textarea>
+        >{{ value }}</textarea>
         <div v-if="errors"
              class="text-xs text-destructive mt-2 font-normal">Can't be
             empty

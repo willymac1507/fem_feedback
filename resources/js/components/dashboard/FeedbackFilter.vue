@@ -1,12 +1,16 @@
 <script lang="ts" setup>
 
-import NavCard from "./nav/NavCard.vue";
-import InteractiveButton1 from "./InteractiveButton1.vue";
+import NavCard from "../nav/NavCard.vue";
+import InteractiveButton1
+    from "../ui/interactive-button-1/InteractiveButton1.vue";
 import {useFilterStore} from '@/stores/filter'
 
-import {router} from "@inertiajs/vue3"
+import {router, usePage} from "@inertiajs/vue3"
 
 const emit = defineEmits(['closeSheet'])
+
+const page = usePage()
+const currentUrl = page.url
 
 const filterItems = [
     'All',
@@ -19,16 +23,12 @@ const filterItems = [
 const store = useFilterStore()
 
 function changeFilter(item: string) {
-    if (item === 'All') {
-        router.visit('/dashboard')
-    } else {
-        const preparedItem = item.toLowerCase()
-        console.log(preparedItem)
-        const url = `/dashboard/${preparedItem}/show`
-        store.activeFilter = item
-        router.visit(url)
-    }
     emit('closeSheet')
+    store.activeFilter = item
+    router.get(currentUrl, {'filter': item.toLowerCase()}, {
+        preserveScroll: true,
+        preserveState: true
+    })
 }
 
 </script>

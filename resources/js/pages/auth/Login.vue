@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import {Form, Head} from '@inertiajs/vue3';
 import InputError from '@/components/forms/InputError.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
+import PasswordInput from '@/components/forms/PasswordInput.vue';
 import TextLink from '@/components/forms/TextLink.vue';
 import {Button} from '@/components/ui/button';
 import {Checkbox} from '@/components/ui/checkbox';

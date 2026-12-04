@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import {Form, Head} from '@inertiajs/vue3';
 import InputError from '@/components/forms/InputError.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
+import PasswordInput from '@/components/forms/PasswordInput.vue';
 import {Button} from '@/components/ui/button';
 import {Label} from '@/components/ui/label';
 import {Spinner} from '@/components/ui/spinner';

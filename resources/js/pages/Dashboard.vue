@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import {Head} from '@inertiajs/vue3';
 import {dashboard} from '@/routes';
-import DashboardHeader from "@/components/DashboardHeader.vue";
+import DashboardHeader from "@/components/dashboard/DashboardHeader.vue";
 
 import type {Request} from '@/types/data'
-import DashboardContent from "@/components/DashboardContent.vue";
-import DashboardEmpty from "@/components/DashboardEmpty.vue";
+import DashboardContent from "@/components/dashboard/DashboardContent.vue";
+import DashboardEmpty from "@/components/dashboard/DashboardEmpty.vue";
 
 
 interface Props {
@@ -16,7 +16,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Dashboard',
+                title: 'dashboard',
                 href: dashboard(),
             },
         ],

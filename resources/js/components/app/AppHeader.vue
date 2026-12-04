@@ -2,7 +2,7 @@
 import {Link, usePage} from '@inertiajs/vue3';
 import {LayoutGrid} from '@lucide/vue';
 import {computed, ref} from 'vue';
-import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import Breadcrumbs from '@/components/ui/breadcrumbs/Breadcrumbs.vue';
 import {Button} from '@/components/ui/button';
 import {
     NavigationMenu,
@@ -17,8 +17,8 @@ import headerBackground from '@/assets/background-images/background-header.png'
 import type {BreadcrumbItem, NavItem} from '@/types';
 import HamburgerIcon from "@/components/icons/HamburgerIcon.vue";
 import CloseIcon from "@/components/icons/CloseIcon.vue";
-import FeedbackFilter from "@/components/FeedbackFilter.vue";
-import RoadmapSummary from "@/components/RoadmapSummary.vue";
+import FeedbackFilter from "@/components/dashboard/FeedbackFilter.vue";
+import RoadmapSummary from "@/components/dashboard/RoadmapSummary.vue";
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
@@ -37,7 +37,7 @@ const activeItemStyles =
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'dashboard',
         href: dashboard(),
         icon: LayoutGrid,
     },
