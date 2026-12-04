@@ -50,12 +50,7 @@ class DashboardController extends Controller
      */
     public function show(HttpRequest $request, string $category)
     {
-        $sortField = $request->query('sortField') ? $request->query('sortField') : 'upvote';
-        $sortDirection = $request->query('sortDirection') ? $request->query('sortDirection') : 'desc';
-        $data = $this->service->getFiltered($sortField,
-            $sortDirection, $category);
-
-        return Inertia::render('Dashboard', ['data' => $data]);
+        //
     }
 
     /**

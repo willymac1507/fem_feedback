@@ -11,8 +11,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-        Route::get('dashboard/{category}/show', [DashboardController::class, 'show'])
-            ->name('dashboard.show');
     });
 
     Route::controller(CommentController::class)->group(function () {
