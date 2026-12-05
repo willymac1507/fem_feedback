@@ -1,0 +1,96 @@
+<script lang="ts" setup>
+import ContentCard from "@/components/ui/content-card/ContentCard.vue"
+import {router, useForm, usePage} from "@inertiajs/vue3";
+import DetailHeader from "@/components/request/DetailHeader.vue";
+import {dashboard} from "@/routes";
+import AddFeedbackIcon from "@/components/icons/AddFeedbackIcon.vue";
+import DropMenu from "@/components/request/DropMenu.vue";
+
+interface Props {
+
+}
+
+const props = defineProps<Props>()
+const page = usePage()
+
+
+const form = useForm({
+    user_id: page.props.auth.user.id,
+    title: '',
+    category: 'feature',
+    status: 'suggestion',
+    description: ''
+
+})
+
+const categories = ['feature', 'enhancement', 'bug', 'UI', 'UX']
+console.log(categories)
+
+function submitForm() {
+    form.post('/request/store')
+}
+
+function resetForm() {
+    router.visit(dashboard())
+}
+
+function capitalise(word: string): string {
+    return word[0].toUpperCase() + word.slice(1);
+}
+
+
+</script>
+
+<template>
+    <div class="cardContainer pt-8">
+        <DetailHeader variant="create"/>
+
+        <ContentCard class="mb-12 relative">
+            <AddFeedbackIcon class="absolute -top-5 left-6"/>
+            <div class="w-full flex flex-col pt-6 text-tertiary gap-6">
+                <h3>Create New Feedback</h3>
+                <form class="flex flex-col gap-6" @submit.prevent>
+                    <div class="flex flex-col gap-2 body-3">
+                        <p>Feedback Title</p>
+                        <p class="font-normal text-dark-gray">Add a short,
+                            descriptive headline</p>
+                        <input
+                            v-model="form.title"
+                            class="bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                            type="text">
+
+                    </div>
+                    <div class="flex flex-col gap-2 body-3">
+                        <p>Category</p>
+                        <p class="font-normal text-dark-gray">Choose a category
+                            for your feedback</p>
+
+                        <DropMenu v-model="form.category"
+                                  :items="categories"/>
+                    </div>
+                    <div class="flex flex-col gap-2 body-3">
+                        <p>Feedback Detail</p>
+                        <p class="font-normal text-dark-gray">Include any
+                            specific comments on what should be improved,
+                            added, etc.</p>
+                        <textarea
+                            v-model="form.description"
+                            class="resize-none h-30 bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                        />
+
+                    </div>
+                    <div class="w-full flex flex-col gap-4">
+                        <button class="btn-primary" @click="submitForm()">Save
+                            Changes
+                        </button>
+                        <button class="btn-tertiary" @click="resetForm()">Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </ContentCard>
+
+    </div>
+
+</template>

@@ -24,19 +24,30 @@ class RequestController extends Controller
     }
 
     /**
+     * Store a newly created resource in storage.
+     */
+    public function store(HttpRequest $HttpRequest)
+    {
+        $attributes = $HttpRequest->validate([
+                'user_id' => 'required|exists:users,id',
+                'title' => 'required',
+                'description' => 'required|max:250',
+                'category' => 'required',
+                'status' => 'required',
+            ]
+        );
+
+        Request::create($attributes);
+        Inertia::flash('message', 'Your feedback has been sent!');
+        return redirect(route('dashboard'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(HttpRequest $request, Request $req)
-    {
-        //
+        return Inertia::render('feedback/FeedbackAdd', []);
     }
 
     /**

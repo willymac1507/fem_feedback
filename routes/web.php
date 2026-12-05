@@ -27,6 +27,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('request/{request}/upvote', [RequestController::class, 'upvote'])
             ->name('request.upvote');
         Route::patch('request/{request}/update', [RequestController::class, 'update'])->name('request.update');
+        Route::get('request/create', [RequestController::class, 'create'])->name('request.create');
+        Route::post('request/store', [RequestController::class, 'store'])->name('request.store');
     });
 });
 

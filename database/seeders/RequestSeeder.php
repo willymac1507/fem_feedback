@@ -17,10 +17,18 @@ class RequestSeeder extends Seeder
      */
     public function run(): void
     {
+        $defaultUser = User::create([
+            'username' => 'admin',
+            'name' => 'Will',
+            'email' => 'will@email.com',
+            'image' => './assets/user-images/image-will.jpg',
+            'password' => bcrypt('password')
+        ]);
         $json = File::json('database/data/data.json');
         $data = $json['productRequests'];
         foreach ($data as $request) {
             $newRequest = Request::create([
+                'user_id' => $defaultUser->id,
                 'title' => $request['title'],
                 'description' => $request['description'],
                 'status' => $request['status'],

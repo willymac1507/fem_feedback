@@ -20,8 +20,9 @@ class RequestService
         return RequestModel::with(['comments.replies', 'comments.user', 'comments.replies.user'])
             ->withCount('comments')
             ->where(function ($query) use ($filter) {
-                if ($filter) {
-                    $query->where('category', $filter);
+                if ($filter && $filter !== 'all') {
+                    $query->whereRaw('LOWER(category) = ?', [strtolower
+                    ($filter)]);
                 }
             })
             ->orderBy($sortField, $sortDir)

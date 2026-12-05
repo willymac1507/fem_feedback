@@ -4,7 +4,7 @@ import {router} from "@inertiajs/vue3";
 
 interface Props {
     variant: string
-    id: number
+    id?: number
 }
 
 const props = defineProps<Props>()

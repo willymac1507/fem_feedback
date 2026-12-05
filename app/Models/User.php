@@ -38,6 +38,11 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    public function requests(): HasMany
+    {
+        return $this->hasMany(Request::class);
+    }
+
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
