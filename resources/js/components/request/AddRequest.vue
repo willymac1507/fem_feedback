@@ -5,6 +5,7 @@ import DetailHeader from "@/components/request/DetailHeader.vue";
 import {dashboard} from "@/routes";
 import AddFeedbackIcon from "@/components/icons/AddFeedbackIcon.vue";
 import DropMenu from "@/components/request/DropMenu.vue";
+import {useReferrersStore} from "@/stores/referrers";
 
 interface Props {
 
@@ -12,7 +13,8 @@ interface Props {
 
 const props = defineProps<Props>()
 const page = usePage()
-
+const store = useReferrersStore()
+const referringUrl = store.referringUrl
 
 const form = useForm({
     user_id: page.props.auth.user.id,

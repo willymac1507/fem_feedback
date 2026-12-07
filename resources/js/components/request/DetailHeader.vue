@@ -9,16 +9,18 @@ interface Props {
 
 const props = defineProps<Props>()
 
-function backToDashboard() {
-    router.get('/dashboard')
+const goBack = () => {
+    if (window.history.length > 1) {
+        window.history.back()
+    } else {
+        window.location.href = '/'
+    }
 }
 
-const editRequest = props.variant === 'view'
-    ? () => {
-        router.get(`/request/${props.id}/edit`)
-    }
-    : () => {
-    }
+const editRequest = () => {
+    router.get(`/request/${props.id}/edit`)
+}
+
 
 </script>
 
@@ -26,7 +28,7 @@ const editRequest = props.variant === 'view'
     <div class="flex justify-between w-full h-15 shrink-0 pb-4">
         <button
             class="flex justify-start w-1/4 items-center gap-3"
-            @click="backToDashboard">
+            @click="goBack">
             <ArrowLeftIcon/>
             <span class="body-3 text-dark-gray">Go Back</span>
         </button>

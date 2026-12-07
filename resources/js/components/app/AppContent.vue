@@ -18,8 +18,7 @@ const className = computed(() => props.class);
     <SidebarInset v-if="props.variant === 'sidebar'" :class="className">
         <slot/>
     </SidebarInset>
-    <main
-        v-else
+    <main v-else
         :class="className"
         class="mx-auto flex min-h-0 overflow-hidden w-full max-w-7xl flex-1 flex-col gap-4"
     >

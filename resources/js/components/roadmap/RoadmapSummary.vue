@@ -2,12 +2,17 @@
 
 import NavCard from "@/components/nav/NavCard.vue";
 import BulletIcon from "@/components/icons/BulletIcon.vue";
+import {router} from "@inertiajs/vue3";
 
 const roadmapItems = [
     ['Planned', '2', 'bg-peach'],
     ['In Progress', '3', 'bg-primary'],
     ['Live', '1', 'bg-light-blue'],
 ]
+
+function viewRoadmap(): void {
+    router.get('/roadmap')
+}
 </script>
 
 <template>
@@ -15,7 +20,8 @@ const roadmapItems = [
         <div class="flex flex-col justify-between h-full w-full">
             <div class="flex justify-between w-full mb-8">
                 <h3>Roadmap</h3>
-                <button class="text-secondary underline cursor-pointer body-3">
+                <button class="text-secondary underline cursor-pointer body-3"
+                        @click="viewRoadmap">
                     View
                 </button>
             </div>

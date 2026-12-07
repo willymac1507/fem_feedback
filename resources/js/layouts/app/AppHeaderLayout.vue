@@ -10,6 +10,7 @@ import {onUnmounted} from "vue";
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
+    roadmap?: boolean
     showHeader: boolean
 };
 

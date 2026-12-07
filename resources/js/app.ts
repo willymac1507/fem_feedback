@@ -6,6 +6,7 @@ import SettingsLayout from '@/layouts/settings/Layout.vue';
 import {initializeFlashToast} from '@/lib/flashToast';
 import {createPinia} from "pinia";
 import FeedbackLayout from "@/layouts/feedback/FeedbackLayout.vue";
+import RoadmapLayout from "@/layouts/roadmap/RoadmapLayout.vue";
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const pinia = createPinia();
@@ -22,6 +23,8 @@ void createInertiaApp({
                 return [AppLayout, SettingsLayout];
             case name.startsWith('feedback/'):
                 return FeedbackLayout;
+            case name.startsWith('roadmap/'):
+                return RoadmapLayout;
             default:
                 return AppLayout;
         }

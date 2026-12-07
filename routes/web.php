@@ -3,6 +3,7 @@
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RequestController;
+use App\Http\Controllers\RoadmapController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -14,8 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::controller(CommentController::class)->group(function () {
-        Route::post('reply/store', [CommentController::class, 'storeReply'])->name
-        ('reply.store');
+        Route::post('reply/store', [CommentController::class, 'storeReply'])->name('reply.store');
         Route::post('comment/store', [CommentController::class, 'storeComment'])
             ->name('comment.store');
     });
@@ -30,6 +30,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('request/create', [RequestController::class, 'create'])->name('request.create');
         Route::post('request/store', [RequestController::class, 'store'])->name('request.store');
     });
+
+    Route::controller(RoadmapController::class)->group(function () {
+        Route::get('roadmap', [RoadmapController::class, 'index'])->name('roadmap.index');
+    });
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

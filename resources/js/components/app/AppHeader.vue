@@ -18,7 +18,7 @@ import type {BreadcrumbItem, NavItem} from '@/types';
 import HamburgerIcon from "@/components/icons/HamburgerIcon.vue";
 import CloseIcon from "@/components/icons/CloseIcon.vue";
 import FeedbackFilter from "@/components/dashboard/FeedbackFilter.vue";
-import RoadmapSummary from "@/components/dashboard/RoadmapSummary.vue";
+import RoadmapSummary from "@/components/roadmap/RoadmapSummary.vue";
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
