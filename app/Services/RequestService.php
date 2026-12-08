@@ -21,8 +21,7 @@ class RequestService
             ->withCount('comments')
             ->where(function ($query) use ($filter) {
                 if ($filter && $filter !== 'all') {
-                    $query->whereRaw('LOWER(category) = ?', [strtolower
-                    ($filter)]);
+                    $query->whereRaw('LOWER(category) = ?', [strtolower($filter)]);
                 }
             })
             ->orderBy($sortField, $sortDir)
@@ -37,11 +36,20 @@ class RequestService
             ->first();
     }
 
-    public function getCategories(): Collection
+    public function getCategorised($category): Collection
     {
-        return RequestModel::select('category')
-            ->distinct()
-            ->orderBy('category', 'asc')
-            ->pluck('category');
+        return RequestModel::with(['comments.replies', 'comments.user', 'comments.replies.user'])
+            ->withCount('comments')
+            ->where('status', $category)
+            ->get();
+    }
+
+    public function countCategories(): array
+    {
+        $planned = RequestModel::where('status', 'planned')->count();
+        $inProgress = RequestModel::where('status', 'in-progress')->count();
+        $live = RequestModel::where('status', 'live')->count();
+
+        return ['planned' => $planned, 'inProgress' => $inProgress, 'live' => $live];
     }
 }

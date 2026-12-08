@@ -24,7 +24,7 @@ console.log(getColor(props.active, props.color))
 
 <template>
     <div :class="getColor(active, color)"
-         class="cursor-pointer basis-1/3 opacity-40 text-center px-4 py-6">
+         class="cursor-pointer basis-1/3 opacity-40 text-center p-4">
         <slot/>
     </div>
 </template>

@@ -27,3 +27,15 @@ export type User = {
     image: string,
 }
 
+export type Counts = {
+    planned: number,
+    live: number,
+    inProgress: number,
+}
+
+export type Data = {
+    status: string,
+    data: Request[],
+    counts: Counts
+}
+

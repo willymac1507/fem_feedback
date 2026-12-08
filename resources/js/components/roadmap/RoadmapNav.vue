@@ -1,45 +1,52 @@
 <script lang="ts" setup>
+import {inject, ref} from "vue";
+import RoadmapNavItem from "./RoadmapNavItem.vue";
+import {Link} from "@inertiajs/vue3";
+import type {Counts, Data} from "@/types/data";
 
+const emit = defineEmits<{
+    changedTab: [tab: string, color: string];
+}>()
 
-import {ref} from "vue";
-import RoadmapDetail from "./RoadmapNavItem.vue";
-
-const activeTab = ref(0)
-
+const data: Data | undefined = inject('data')
+const counts: Counts = data!.counts
+const activeTab = ref(data!.status)
 const navItems = [
     {
-        tab: 0,
+        tab: 'planned',
         title: 'Planned',
-        count: 2,
-        color: 'peach'
+        count: counts.planned,
+        color: 'peach',
+        url: '/roadmap?status=planned',
     },
     {
-        tab: 1,
+        tab: 'in-progress',
         title: 'In-Progress',
-        count: 3,
-        color: 'primary'
+        count: counts.inProgress,
+        color: 'primary',
+        url: '/roadmap?status=in-progress',
     },
     {
-        tab: 2,
+        tab: 'live',
         title: 'Live',
-        count: 1,
-        color: 'lightBlue'
+        count: counts.live,
+        color: 'lightBlue',
+        url: '/roadmap?status=live',
     }
 ]
 
-function changeTab(tab: number): void {
-    activeTab.value = tab
-}
 </script>
 
 <template>
     <div class="w-full flex body-3 font-bold bg-transparent">
-        <RoadmapDetail v-for="item in navItems"
-                       :active="activeTab === item.tab"
-                       :color="item.color"
-                       @click="changeTab(item.tab)">
-            {{ item.title }} ({{ item.count }})
-        </RoadmapDetail>
+        <RoadmapNavItem v-for="item in navItems"
+                        :active="activeTab === item.tab"
+                        :color="item.color"
+        >
+            <Link :href="item.url">
+                {{ item.title }} ({{ item.count }})
+            </Link>
+        </RoadmapNavItem>
     </div>
 </template>
 

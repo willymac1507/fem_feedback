@@ -25,5 +25,16 @@ export function getInitials(fullName?: string): string {
 }
 
 export function useInitials(): UseInitialsReturn {
-    return { getInitials };
+    return {getInitials};
 }
+
+export function capitalise(word: string): string {
+    let hyphenPosition: number = word.indexOf('-')
+    if (hyphenPosition !== -1) {
+        let firstWord = word.slice(0, hyphenPosition)
+        let lastWord = word.slice(hyphenPosition + 1)
+        return firstWord[0].toUpperCase() + firstWord.slice(1) + '-' + lastWord[0].toUpperCase() + lastWord.slice(1)
+    }
+    return word[0].toUpperCase() + word.slice(1);
+}
+
