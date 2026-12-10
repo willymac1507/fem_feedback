@@ -49,7 +49,9 @@ class RequestService
         $planned = RequestModel::where('status', 'planned')->count();
         $inProgress = RequestModel::where('status', 'in-progress')->count();
         $live = RequestModel::where('status', 'live')->count();
+        $all = RequestModel::all()->count();
 
-        return ['planned' => $planned, 'inProgress' => $inProgress, 'live' => $live];
+        return ['planned' => $planned, 'inProgress' => $inProgress, 'live' =>
+            $live, 'all' => $all];
     }
 }

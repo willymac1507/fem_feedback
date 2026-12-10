@@ -17,13 +17,15 @@ function selectRequest(id: number) {
 </script>
 
 <template>
-    <div
-        class="cardContainer">
-        <ContentCard v-for="(request, index) in data"
-                     :key="index">
-            <RequestDetail :request="request"
-                           @requestSelected="selectRequest(request.id)"
-            />
-        </ContentCard>
+    <div class="md:px-4 overflow-y-auto pb-4">
+        <div
+            class="cardContainer">
+            <ContentCard v-for="(request, index) in data"
+                         :key="index">
+                <RequestDetail :request="request"
+                               @requestSelected="selectRequest(request.id)"
+                />
+            </ContentCard>
+        </div>
     </div>
 </template>

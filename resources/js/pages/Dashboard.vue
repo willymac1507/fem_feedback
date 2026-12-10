@@ -6,6 +6,7 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader.vue";
 import type {Request} from '@/types/data'
 import DashboardContent from "@/components/dashboard/DashboardContent.vue";
 import DashboardEmpty from "@/components/dashboard/DashboardEmpty.vue";
+import {computed} from "vue";
 
 
 interface Props {
@@ -25,12 +26,16 @@ defineOptions({
 
 const props = defineProps<Props>()
 
+const count = computed(() => {
+    return props.data.length
+})
+
 
 </script>
 
 <template>
     <Head title="Dashboard"/>
-    <DashboardHeader/>
+    <DashboardHeader :count="count"/>
     <DashboardEmpty v-if="data.length === 0"></DashboardEmpty>
     <DashboardContent v-else :data="data"/>
 </template>

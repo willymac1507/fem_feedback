@@ -68,8 +68,10 @@ function updateSortOptions() {
                 <ArrowDownIcon class="text-white"/>
             </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent class="bg-white body-1 text-dark-gray w-63.75">
-            <DropdownMenuRadioGroup v-model="sortOptionSelected">
+        <DropdownMenuContent
+            class="bg-white body-1 text-dark-gray w-63.75">
+            <DropdownMenuRadioGroup v-model="sortOptionSelected"
+                                    class="divide-y divide-solid divide-dark-gray">
                 <DropdownMenuRadioItem :checked="sortOptionSelected ===
                                        'mostUpvotes'"
                                        value="mostUpvotes">
