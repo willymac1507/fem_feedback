@@ -26,11 +26,8 @@ function upvoteAdd() {
 </script>
 
 <template>
-    <div class="body-3 font-bold text-tertiary">
+    <div class="md:heading-3 body-3 font-bold text-tertiary">
         {{ request.title }}
-    </div>
-    <div class="body-3 font-normal text-dark-gray">
-        {{ request.description }}
     </div>
     <div
         class="bg-light-gray py-2 px-4 text-secondary rounded-lg body-3 capitalize mr-auto">

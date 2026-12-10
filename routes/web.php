@@ -33,6 +33,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::controller(RoadmapController::class)->group(function () {
         Route::get('roadmap', [RoadmapController::class, 'index'])->name('roadmap.index');
+        Route::get('/roadmap/count', [RoadmapController::class, 'count'])->name('roadmap.count');
     });
 });
 

@@ -26,7 +26,6 @@ const form = useForm({
 })
 
 const categories = ['feature', 'enhancement', 'bug', 'UI', 'UX']
-console.log(categories)
 
 function submitForm() {
     form.post('/request/store')

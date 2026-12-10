@@ -158,6 +158,81 @@
     --sidebar-ring: oklch(0.439 0 0);
 }
 
+@utility body-1 {
+    font-size: 1rem;
+    line-height: 23px;
+}
+@utility body-2 {
+    font-size: 15px;
+    line-height: 22px;
+}
+@utility body-3 {
+    font-size: 13px;
+    line-height: 19px;
+    @apply font-semibold;
+}
+
+@utility heading-1 {
+    @apply font-bold;
+    font-size: 1.5rem;
+    line-height: 35px;
+    letter-spacing: -0.33px;
+}
+
+@utility heading-2 {
+    @apply font-bold;
+    font-size: 1.25rem;
+    line-height: 29px;
+    letter-spacing: -0.25px;
+}
+
+@utility heading-3 {
+    @apply font-bold;
+    font-size: 1.125rem;
+    line-height: 26px;
+    letter-spacing: -0.25px;
+}
+
+@utility heading-4 {
+    @apply font-bold;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.2px;
+}
+
+@utility btn {
+    @apply cursor-pointer;
+}
+
+@utility btn-interactive {
+    @apply bg-interactive text-secondary rounded-lg px-4 py-2
+}
+
+/*@utility btn-interactive:hover {*/
+/*    @apply bg-interactive-hover text-secondary rounded-lg px-4 py-2*/
+/*}*/
+
+@utility btn-primary {
+    @apply p-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover text-[13px] font-bold
+}
+
+@utility btn-secondary {
+    @apply p-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-hover text-[13px] font-bold
+}
+
+@utility btn-destructive {
+    @apply p-2 rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive-hover text-[13px] font-bold
+}
+
+@utility btn-tertiary {
+    @apply p-2 rounded-lg bg-tertiary text-tertiary-foreground hover:bg-tertiary-hover text-[13px] font-bold
+}
+
+@utility cardContainer {
+    @apply flex min-h-0 flex-1 flex-col gap-6 overflow-auto justify-start px-6
+}
+
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
@@ -165,83 +240,6 @@
 
     body {
         @apply bg-background text-foreground;
-    }
-
-    button {
-        cursor: pointer
-    }
-
-    h1, h2, h3, h4 {
-        @apply font-bold;
-    }
-
-    h1 {
-        font-size: 1.5rem;
-        line-height: 35px;
-        letter-spacing: -0.33px;
-    }
-
-    h2 {
-        font-size: 1.25rem;
-        line-height: 29px;
-        letter-spacing: -0.25px;
-    }
-
-    h3 {
-        font-size: 1.125rem;
-        line-height: 26px;
-        letter-spacing: -0.25px;
-    }
-
-    h4 {
-        font-size: 14px;
-        line-height: 20px;
-        letter-spacing: -0.2px;
-    }
-
-    .body-1 {
-        font-size: 1rem;
-        line-height: 23px;
-    }
-
-    .body-2 {
-        font-size: 15px;
-        line-height: 22px;
-    }
-
-    .body-3 {
-        font-size: 13px;
-        line-height: 19px;
-        @apply font-semibold;
-    }
-
-    .btn-interactive {
-        @apply bg-interactive text-secondary rounded-lg px-4 py-2
-    }
-
-    .btn-interactive:hover {
-        @apply bg-interactive-hover
-    }
-
-    .btn-primary {
-        @apply p-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover text-[13px] font-bold
-    }
-
-    .btn-secondary {
-        @apply p-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary-hover text-[13px] font-bold
-    }
-
-    .btn-destructive {
-        @apply p-2 rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive-hover text-[13px] font-bold
-
-    }
-
-    .btn-tertiary {
-        @apply p-2 rounded-lg bg-tertiary text-tertiary-foreground hover:bg-tertiary-hover text-[13px] font-bold
-    }
-
-    .cardContainer {
-        @apply flex min-h-0 flex-1 flex-col gap-6 overflow-auto justify-start px-6
     }
 
     .peach {

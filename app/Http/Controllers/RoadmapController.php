@@ -10,7 +10,9 @@ class RoadmapController extends Controller
 {
     public function __construct(
         private readonly RequestService $requestService
-    ) {}
+    )
+    {
+    }
 
     public function index(HttpRequest $httpRequest)
     {
@@ -24,5 +26,11 @@ class RoadmapController extends Controller
             'counts' => $counts,
         ],
         ]);
+    }
+
+    public function count()
+    {
+        $counts = $this->requestService->countCategories();
+        return back()->with(['counts' => $counts]);
     }
 }

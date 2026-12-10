@@ -6,11 +6,7 @@ import {router} from "@inertiajs/vue3";
 import RoadmapNav from "@/components/roadmap/RoadmapNav.vue";
 
 const goBack = () => {
-    if (window.history.length > 1) {
-        window.history.back()
-    } else {
-        window.location.href = '/'
-    }
+    router.get('/dashboard')
 }
 
 function addFeedback(): void {

@@ -17,9 +17,6 @@ function getColor(active: boolean, color: string): string {
     return colors[color] ?? ''
 }
 
-
-console.log(getColor(props.active, props.color))
-
 </script>
 
 <template>

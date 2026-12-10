@@ -26,7 +26,8 @@ class DashboardController extends Controller
         $filter = $request->query('filter') ? $request->query('filter') : '';
         $data = $this->service->getFiltered($sortField, $sortDirection,
             $filter);
-        return Inertia::render('Dashboard', ['data' => $data]);
+        $counts = $this->service->countCategories();
+        return Inertia::render('Dashboard', ['data' => $data, 'counts' => $counts]);
     }
 
     /**

@@ -7,6 +7,7 @@ import {initializeFlashToast} from '@/lib/flashToast';
 import {createPinia} from "pinia";
 import FeedbackLayout from "@/layouts/feedback/FeedbackLayout.vue";
 import RoadmapLayout from "@/layouts/roadmap/RoadmapLayout.vue";
+import {provideSSRWidth} from "@vueuse/core";
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const pinia = createPinia();
@@ -30,6 +31,7 @@ void createInertiaApp({
         }
     },
     withApp: (app) => {
+        provideSSRWidth(500, app)
         app.use(pinia)
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
