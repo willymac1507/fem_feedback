@@ -7,11 +7,10 @@ use Illuminate\Support\Collection;
 
 class RequestService
 {
-    public function getSorted($sortField, $sortDir): Collection
+    public function getAll(): Collection
     {
         return RequestModel::with(['comments.replies', 'comments.user', 'comments.replies.user'])
             ->withCount('comments')
-            ->orderBy($sortField, $sortDir)
             ->get();
     }
 

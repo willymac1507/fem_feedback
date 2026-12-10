@@ -41,7 +41,8 @@ function submitReply() {
 
 <template>
     <div class="w-full flex flex-col pt-6">
-        <div class="flex w-full justify-between items-center mb-2 gap-2">
+        <div
+            class="flex w-full justify-between items-center mb-2 gap-2 md:gap-6">
             <img :src="imageUrl" alt="avatar"
                  class="size-10 rounded-full">
             <div
@@ -53,7 +54,7 @@ function submitReply() {
             <button class="text-secondary" @click="replyOpen=true">Reply
             </button>
         </div>
-        <div class="font-normal text-dark-gray">
+        <div class="font-normal text-dark-gray md:pl-16">
             <span v-if="reply.replyTo" class="text-primary font-bold">@{{
                     reply.replyTo
                 }}</span> {{ reply.content }}

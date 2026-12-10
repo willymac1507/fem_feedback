@@ -41,7 +41,7 @@ function submitForm() {
         <ContentCard>
             <RequestDetail :request="selectedRequest"/>
         </ContentCard>
-        <ContentCard v-if="selectedRequest.comments" class="gap-y-0!">
+        <ContentCard v-if="selectedRequest.comments" class="gap-y-0! md:pl-8">
             <CommentsDetail
                 :comments="selectedRequest.comments"/>
         </ContentCard>

@@ -51,13 +51,13 @@ function capitalise(word: string): string {
 </script>
 
 <template>
-    <div class="cardContainer pt-8">
+    <div class="cardContainer pt-8 md:px-28.75 md:py-14">
         <DetailHeader :id="selectedRequest.id" variant="edit"/>
 
-        <ContentCard class="mb-12 relative">
+        <ContentCard class="mb-12 relative md:p-10">
             <EditFeedbackIcon class="absolute -top-5 left-6"/>
             <div class="w-full flex flex-col pt-6 text-tertiary gap-6">
-                <h3>Editing '{{ selectedRequest.title }}'</h3>
+                <h3 class="heading-3">Editing '{{ selectedRequest.title }}'</h3>
                 <form class="flex flex-col gap-6" @submit.prevent>
                     <div class="flex flex-col gap-2 body-3">
                         <p>Feedback Title</p>
@@ -90,18 +90,22 @@ function capitalise(word: string): string {
                             state</p>
                         <textarea
                             v-model="form.description"
-                            class="resize-none h-30 bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                            class="resize-none h-26 bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
                         />
 
                     </div>
-                    <div class="w-full flex flex-col gap-4">
-                        <button class="btn-primary" @click="submitForm()">Save
+                    <div
+                        class="w-full flex flex-col md:flex-row gap-4 md:justify-between">
+                        <button class="btn md:px-6 btn-primary md:order-last"
+                                @click="submitForm()">Save
                             Changes
                         </button>
-                        <button class="btn-tertiary" @click="resetForm()">Cancel
+                        <button class="btn md:px-6 btn-tertiary md:ml-auto"
+                                @click="resetForm()">Cancel
                         </button>
-                        <button class="btn-destructive"
-                                @click="deleteRequest()">
+                        <button
+                            class="btn md:px-6 btn-destructive md:order-first"
+                            @click="deleteRequest()">
                             Delete
                         </button>
                     </div>

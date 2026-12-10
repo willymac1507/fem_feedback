@@ -31,7 +31,7 @@ function capitalise(word: string): string {
             <button
                 :class="dropOpen ?
                                 'outline outline-secondary' : ''"
-                class="flex items-center justify-between bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                class="flex items-center justify-between bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4 md:px-6"
             >
                                     <span class="font-normal">{{
                                             dropLabel

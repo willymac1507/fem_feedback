@@ -5,8 +5,9 @@ import {computed, inject, ref} from "vue";
 import {Data} from "@/types/data";
 import RequestDetail from "@/components/request/RequestDetail.vue";
 import {capitalise} from "@/composables/useInitials"
+import {usePage} from "@inertiajs/vue3";
 
-
+const page = usePage()
 const data: Data | undefined = inject('data')
 const requests = data!.data
 const activeTitle = ref<string>(capitalise(data!.status))
@@ -20,6 +21,17 @@ const activeColor = computed(() => {
     }
 })
 
+const plannedRequests = computed(() => {
+    return requests.filter(request => request.status === 'planned')
+})
+
+const activeRequests = computed(() => {
+    return requests.filter(request => request.status === 'in-progress')
+})
+
+const liveRequests = computed(() => {
+    return requests.filter(request => request.status === 'live')
+})
 
 function getColor(color: string): string {
     const colors: Record<string, string> = {
@@ -48,7 +60,7 @@ function getDescription(status: string): string {
     <RoadmapHeader/>
     <div class="flex flex-col gap-4 w-full px-4">
         <div class="flex flex-col gap-2 items-start">
-            <h3>{{ activeTitle }} ({{ requests.length }})</h3>
+            <h3 class="heading-3">{{ activeTitle }} ({{ requests.length }})</h3>
             <div class="body-3 font-normal">{{
                     getDescription(activeTitle)
                 }}

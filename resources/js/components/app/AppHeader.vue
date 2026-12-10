@@ -75,7 +75,7 @@ const counts: ComputedRef<any> = computed(() => page.props.counts);
             `url(${tabletHeaderBackground})` }" class="basis-1/3">
                 <div
                     class="flex flex-col h-full justify-start items-left text-white">
-                    <h2 class="mt-auto">Frontend Mentor</h2>
+                    <h2 class="heading-2 mt-auto">Frontend Mentor</h2>
                     <div class="body-2 font-semibold">Feedback Board</div>
                 </div>
             </ContentCard>

@@ -43,13 +43,13 @@ function capitalise(word: string): string {
 </script>
 
 <template>
-    <div class="cardContainer pt-8">
+    <div class="cardContainer pt-8 md:px-28.75 md:pt-14">
         <DetailHeader variant="create"/>
 
-        <ContentCard class="mb-12 relative">
+        <ContentCard class="mb-12 relative md:p-10">
             <AddFeedbackIcon class="absolute -top-5 left-6"/>
             <div class="w-full flex flex-col pt-6 text-tertiary gap-6">
-                <h3>Create New Feedback</h3>
+                <h3 class="heading-3">Create New Feedback</h3>
                 <form class="flex flex-col gap-6" @submit.prevent>
                     <div class="flex flex-col gap-2 body-3">
                         <p>Feedback Title</p>
@@ -57,7 +57,7 @@ function capitalise(word: string): string {
                             descriptive headline</p>
                         <input
                             v-model="form.title"
-                            class="bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                            class="bg-light-gray md:px-6 focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
                             type="text">
 
                     </div>
@@ -76,15 +76,16 @@ function capitalise(word: string): string {
                             added, etc.</p>
                         <textarea
                             v-model="form.description"
-                            class="resize-none h-30 bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
+                            class="md:px-6 resize-none h-30 bg-light-gray focus:outline focus:outline-secondary rounded-sm body-3 font-normal text-tertiary p-4"
                         />
 
                     </div>
-                    <div class="w-full flex flex-col gap-4">
-                        <button class="btn-primary" @click="submitForm()">Save
-                            Changes
+                    <div class="w-full flex flex-col md:flex-row-reverse gap-4">
+                        <button class="btn btn-primary md:px-4"
+                                @click="submitForm()">Add Feedback
                         </button>
-                        <button class="btn-tertiary" @click="resetForm()">Cancel
+                        <button class="btn btn-tertiary md:px-4"
+                                @click="resetForm()">Cancel
                         </button>
                     </div>
 

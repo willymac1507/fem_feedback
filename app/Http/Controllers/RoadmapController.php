@@ -16,8 +16,14 @@ class RoadmapController extends Controller
 
     public function index(HttpRequest $httpRequest)
     {
+        $isMobile = $httpRequest->query('isMobile');
         $status = $httpRequest->query('status') ?? 'planned';
-        $data = $this->requestService->getCategorised($status);
+        if ($isMobile === true) {
+            $data = $this->requestService->getCategorised($status);
+        } else {
+            $data = $this->requestService->getAll();
+        }
+
         $counts = $this->requestService->countCategories();
 
         return Inertia::render('roadmap/Roadmap', ['data' => [

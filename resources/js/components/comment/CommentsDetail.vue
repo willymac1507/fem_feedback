@@ -27,7 +27,7 @@ function refreshReplies() {
 </script>
 
 <template>
-    <h3>{{ commentCount }} Comments</h3>
+    <h3 class="heading-3">{{ commentCount }} Comments</h3>
     <div v-for="comment in comments" v-if="comments" :key="comment.id"
          class="flex flex-col body-3 gap-6 pt-6">
         <CommentDisplay :comment="comment" :imageUrl="getImage(comment.user)"/>

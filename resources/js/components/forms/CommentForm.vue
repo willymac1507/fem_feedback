@@ -21,7 +21,7 @@ const charactersRemaining = computed(() => {
 </script>
 
 <template>
-    <h3 class="text-tertiary">Add Comment</h3>
+    <h3 class="heading-3 text-tertiary">Add Comment</h3>
     <form @submit.prevent>
         <TextField id="newComment" v-model="model"
                    :addClass="inputClass(form)"

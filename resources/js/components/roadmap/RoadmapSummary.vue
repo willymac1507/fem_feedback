@@ -5,6 +5,7 @@ import BulletIcon from "@/components/icons/BulletIcon.vue";
 import {router} from "@inertiajs/vue3";
 import {computed, onMounted} from "vue";
 import type {Counts} from '@/types/data'
+import {isMobile} from '@/composables/useMedia'
 
 interface Props {
     counts: Counts
@@ -40,7 +41,7 @@ onMounted(async () => {
 })
 
 function viewRoadmap(): void {
-    router.get('/roadmap')
+    router.get('/roadmap', {'isMobile': isMobile.value})
 }
 </script>
 
