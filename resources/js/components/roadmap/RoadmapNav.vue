@@ -1,16 +1,18 @@
 <script lang="ts" setup>
 import {inject, ref} from "vue";
 import RoadmapNavItem from "./RoadmapNavItem.vue";
-import {Link} from "@inertiajs/vue3";
 import type {Counts, Data} from "@/types/data";
+import {useStatusStore} from "@/stores/status";
 
 const emit = defineEmits<{
     changedTab: [tab: string, color: string];
 }>()
 
+const store = useStatusStore()
+
 const data: Data | undefined = inject('data')
 const counts: Counts = data!.counts
-const activeTab = ref(data!.status)
+const activeTab = ref(store.activeStatus)
 const navItems = [
     {
         tab: 'planned',
@@ -35,18 +37,38 @@ const navItems = [
     }
 ]
 
+function changeTab(tab: string) {
+    store.activeStatus = activeTab.value = tab
+}
+
 </script>
 
 <template>
-    <div class="w-full flex body-3 font-bold bg-transparent">
+    <!--    Mobile Nav-->
+    <div class="w-full flex body-3 font-bold bg-transparent md:hidden">
         <RoadmapNavItem v-for="item in navItems"
                         :active="activeTab === item.tab"
                         :color="item.color"
         >
-            <Link :href="item.url">
+            <button class="btn" @click="changeTab(item.tab)">
                 {{ item.title }} ({{ item.count }})
-            </Link>
+            </button>
         </RoadmapNavItem>
+    </div>
+    <!--    Tablet Nav-->
+    <div class="hidden w-full pt-8 pb-6 md:flex">
+        <div class="basis-1/3 flex flex-col text-left heading-4">
+            <h4>Planned ({{ counts.planned }})</h4>
+            <div class="font-normal">Ideas prioritized for research</div>
+        </div>
+        <div class="basis-1/3 flex flex-col text-left heading-4">
+            <h4>In-Progress ({{ counts.inProgress }})</h4>
+            <div class="font-normal">Currently being developed</div>
+        </div>
+        <div class="basis-1/3 flex flex-col text-left heading-4">
+            <h4>Live ({{ counts.live }})</h4>
+            <div class="font-normal">Released features</div>
+        </div>
     </div>
 </template>
 
