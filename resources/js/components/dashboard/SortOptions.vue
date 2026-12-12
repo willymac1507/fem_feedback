@@ -71,24 +71,28 @@ function updateSortOptions() {
         <DropdownMenuContent
             class="bg-white body-1 text-dark-gray w-63.75">
             <DropdownMenuRadioGroup v-model="sortOptionSelected"
-                                    class="divide-y divide-solid divide-dark-gray">
+                                    class="divide-y divide-solid divide-gray-300">
                 <DropdownMenuRadioItem :checked="sortOptionSelected ===
                                        'mostUpvotes'"
+                                       class="py-3"
                                        value="mostUpvotes">
                     Most Upvotes
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem :checked="sortOptionSelected ===
                                        'leastUpvotes'"
+                                       class="py-3"
                                        value="leastUpvotes">
                     Least Upvotes
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem :checked="sortOptionSelected ===
                                        'mostComments'"
+                                       class="py-3"
                                        value="mostComments">
                     Most Comments
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem :checked="sortOptionSelected ===
                                        'leastComments'"
+                                       class="py-3"
                                        value="leastComments">
                     Least Comments
                 </DropdownMenuRadioItem>

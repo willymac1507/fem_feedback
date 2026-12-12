@@ -22,7 +22,7 @@ const counts: ComputedRef<any> = computed(() => page.props.counts);
 </script>
 
 <template>
-    <div>
+    <div class="lg:basis-63.75">
         <!--        Mobile Header-->
         <div
             :style="{ backgroundImage: `url(${mobileHeaderBackground})` }"
@@ -70,9 +70,10 @@ const counts: ComputedRef<any> = computed(() => page.props.counts);
         </div>
         <!--        Tablet Header-->
         <div
-            class="hidden md:flex w-full h-68.5 px-10 pt-14 pb-10 gap-2.5">
+            class="hidden md:flex w-full lg:flex-col h-68.5 px-10 pt-14 pb-10 gap-2.5 lg:p-0 lg:gap-8">
             <ContentCard :style="{ backgroundImage:
-            `url(${tabletHeaderBackground})` }" class="basis-1/3">
+            `url(${tabletHeaderBackground})` }"
+                         class="basis-1/3 lg:min-h-34.5 bg-cover">
                 <div
                     class="flex flex-col h-full justify-start items-left text-white">
                     <h2 class="heading-2 mt-auto">Frontend Mentor</h2>

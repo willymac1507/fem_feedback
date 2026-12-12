@@ -12,6 +12,7 @@ type Props = {
     breadcrumbs?: BreadcrumbItem[];
     roadmap?: boolean
     showHeader: boolean
+    dashBoard?: boolean
 };
 
 onUnmounted(
@@ -30,6 +31,7 @@ withDefaults(defineProps<Props>(), {
 <template>
     <AppShell variant="header">
         <AppHeader v-if="showHeader" :breadcrumbs="breadcrumbs"/>
+        <div v-if="dashBoard"></div>
         <AppContent variant="header">
             <slot/>
         </AppContent>

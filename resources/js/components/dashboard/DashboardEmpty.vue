@@ -3,7 +3,7 @@ import empty from "@/assets/background-images/illustration-empty.svg"
 </script>
 
 <template>
-    <div class="w-full h-full md:p-10 md:pt-2">
+    <div class="w-full h-full md:p-10 md:pt-2 lg:px-7.5">
         <div
             class="md:bg-white md:rounded-lg p-10 md:px-42 w-full h-full flex flex-col items-center justify-around gap-6 md:gap-10">
             <div class="mt-auto mb-2"><img :src="empty" alt="empty"></div>

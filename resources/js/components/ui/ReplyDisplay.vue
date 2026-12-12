@@ -55,8 +55,8 @@ function submitReply() {
             </button>
         </div>
         <div class="font-normal text-dark-gray md:pl-16">
-            <span v-if="reply.replyTo" class="text-primary font-bold">@{{
-                    reply.replyTo
+            <span v-if="replyTo" class="text-primary font-bold">@{{
+                    replyTo
                 }}</span> {{ reply.content }}
         </div>
         <div v-if="replyOpen">

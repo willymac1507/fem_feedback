@@ -7,6 +7,7 @@ import RequestDetail from "@/components/request/RequestDetail.vue";
 import {capitalise} from "@/composables/useInitials"
 import RoadmapCard from "@/components/roadmap/RoadmapCard.vue";
 import {useStatusStore} from "@/stores/status";
+import RoadmapColumn from "./RoadmapColumn.vue";
 
 const store = useStatusStore()
 const data: Data | undefined = inject('data')
@@ -90,23 +91,23 @@ function getDescription(status: string): string {
     </div>
     <!--    Tablet Roadmap-->
     <div
-        class="hidden w-full md:flex px-9.75 overflow-x-auto">
-        <div class="flex flex-col basis-1/3 pr-2.5 gap-4">
+        class="hidden w-full md:flex px-9.75 lg:px-0 overflow-x-auto gap-7.5">
+        <RoadmapColumn>
             <RoadmapCard v-for="request in plannedRequests" :key="request.id"
                          :color="'bg-peach'"
                          :request="request"
             />
-        </div>
-        <div class="flex flex-col basis-1/3 pr-2.5 gap-4">
+        </RoadmapColumn>
+        <RoadmapColumn>
             <RoadmapCard v-for="request in activeRequests"
                          :key="request.id" :color="'bg-primary'"
                          :request="request"/>
-        </div>
-        <div class="flex flex-col basis-1/3 pr-2.5 gap-4">
+        </RoadmapColumn>
+        <RoadmapColumn>
             <RoadmapCard v-for="request in liveRequests"
                          :key="request.id" :color="'bg-light-blue'"
                          :request="request"/>
-        </div>
+        </RoadmapColumn>
     </div>
 </template>
 

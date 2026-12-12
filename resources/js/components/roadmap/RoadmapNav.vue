@@ -56,7 +56,7 @@ function changeTab(tab: string) {
         </RoadmapNavItem>
     </div>
     <!--    Tablet Nav-->
-    <div class="hidden w-full pt-8 pb-6 md:flex">
+    <div class="hidden w-full pt-8 pb-6 lg:pb-2 md:flex lg:gap-7.5">
         <div class="basis-1/3 flex flex-col text-left heading-4">
             <h4>Planned ({{ counts.planned }})</h4>
             <div class="font-normal">Ideas prioritized for research</div>

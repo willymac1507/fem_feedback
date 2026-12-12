@@ -8,7 +8,8 @@ const {breadcrumbs = []} = defineProps<{
 </script>
 
 <template>
-    <AppLayout :breadcrumbs="breadcrumbs" :showHeader="false">
+    <AppLayout :breadcrumbs="breadcrumbs" :dashBoard="false"
+               :showHeader="false">
         <slot/>
     </AppLayout>
 </template>

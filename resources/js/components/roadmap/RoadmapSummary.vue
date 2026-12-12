@@ -49,7 +49,7 @@ function viewRoadmap(): void {
     <NavCard>
         <div class="flex flex-col justify-between h-full w-full">
             <div class="flex justify-between w-full mb-8 md:mb-6">
-                <h3>Roadmap</h3>
+                <h3 class="heading-3">Roadmap</h3>
                 <button class="text-secondary underline cursor-pointer body-3"
                         @click="viewRoadmap">
                     View
@@ -60,7 +60,7 @@ function viewRoadmap(): void {
                      class="flex justify-between items-center w-full gap-4">
                     <BulletIcon :color="item.color"/>
                     <p class="body-1">{{ item.status }}</p>
-                    <h3 class="ml-auto">{{ item.count }}</h3>
+                    <h3 class="ml-auto lg:font-bold">{{ item.count }}</h3>
                 </div>
             </div>
         </div>

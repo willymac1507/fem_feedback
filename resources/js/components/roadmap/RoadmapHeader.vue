@@ -15,7 +15,7 @@ function addFeedback(): void {
 </script>
 
 <template>
-    <div class="md:pt-14 md:px-9.75 ">
+    <div class="md:pt-14 md:px-9.75 lg:pt-0 lg:px-0">
         <div class="flex flex-col justify-start">
             <div
                 class="w-full h-25 bg-tertiary text-white flex justify-between items-center p-6 md:rounded-lg">
