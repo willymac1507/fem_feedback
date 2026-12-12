@@ -1,0 +1,1 @@
+import{Et as e,Rt as t,bt as n,cn as r,g as i,ln as a,ot as o}from"./app-DUPfEb7r.js";var s=e({__name:`Spinner`,props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){let s=e;return(e,c)=>(t(),n(r(i),{role:`status`,"aria-label":`Loading`,class:a(r(o)(`size-4 animate-spin`,s.class))},null,8,[`class`]))}});export{s as t};
