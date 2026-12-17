@@ -35,7 +35,7 @@ function submitForm() {
 </script>
 
 <template>
-    <div class="cardContainer pt-8 lg:pt-0 px-47.5">
+    <div class="cardContainer pt-8 lg:pt-0 lg:px-47.5">
         <DetailHeader :id="selectedRequest.id" variant="view"/>
 
         <ContentCard>

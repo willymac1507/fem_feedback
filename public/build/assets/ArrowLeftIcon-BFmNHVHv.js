@@ -1,1 +1,0 @@
-import{Rt as e,St as t,p as n,yt as r}from"./app-DUPfEb7r.js";var i={},a={height:`10`,width:`7`,xmlns:`http://www.w3.org/2000/svg`};function o(n,i){return e(),t(`svg`,a,[...i[0]||=[r(`path`,{d:`M6 9L2 5l4-4`,fill:`none`,"fill-rule":`evenodd`,stroke:`currentColor`,"stroke-width":`2`},null,-1)]])}var s=n(i,[[`render`,o]]);export{s as t};
